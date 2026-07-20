@@ -1,19 +1,17 @@
 import axios from 'axios'
 
+const token = import.meta.env.VITE_TMDB_TOKEN
+
+if (!token) {
+  throw new Error('Missing VITE_TMDB_TOKEN environment variable.')
+}
+
 const client = axios.create({
-  baseURL: 'https://api.themoviedb.org/3',
-  params: { language: 'en-US' },
-})
-
-client.interceptors.request.use((config) => {
-  const apiKey = import.meta.env.VITE_TMDB_API_KEY
-
-  if (!apiKey) {
-    return Promise.reject(new Error('Missing VITE_TMDB_API_KEY environment variable.'))
-  }
-
-  config.params = { ...config.params, api_key: apiKey }
-  return config
+  baseURL: import.meta.env.VITE_TMDB_BASE_URL,
+  params: { language: 'pl-PL' },
+  headers: {
+    Authorization: `Bearer ${token}`,
+  },
 })
 
 const getResults = (request) => request.then(({ data }) => data.results)
