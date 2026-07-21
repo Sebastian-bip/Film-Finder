@@ -24,10 +24,12 @@ export const useFavoriteStore = defineStore('favorites', () => {
   }
 
   function toggleFavorite(movie) {
+    if (!movie?.id) return
+
     if (isFavorite(movie.id)) {
       favorites.value = favorites.value.filter((favorite) => favorite.id !== movie.id)
     } else {
-      favorites.value.push(movie)
+      favorites.value = [...favorites.value, { ...movie }]
     }
     save()
   }
