@@ -30,14 +30,15 @@ const posterUrl = computed(() => getImageUrl(props.movie.poster_path)); const ye
                     Film</p> <!-- Wszystko tu jest filmem jego kurwa mać -->
             </div>
         </RouterLink><button type="button"
-    class="absolute right-3 top-3 z-10 grid size-9 place-items-center rounded-xl border border-white/15 bg-[#171616]/72 text-pink-500 dark:text-white opacity-0 backdrop-blur transition-all duration-200 hover:scale-110 hover:border-[#f09279] hover:text-[#f09279] group-hover:opacity-100 focus:opacity-100"
-    :aria-label="favoriteStore.isFavorite(movie.id) ? 'Usuń z mojej listy' : 'Dodaj do mojej listy'"
-    :aria-pressed="favoriteStore.isFavorite(movie.id)" @click.stop="favoriteStore.toggleFavorite(movie)">
-    <svg width="17" height="17" viewBox="0 0 24 24"
-        :fill="favoriteStore.isFavorite(movie.id) ? 'currentColor' : 'none'" stroke="currentColor"
-        stroke-width="2">
-        <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.9-8.6a5.5 5.5 0 0 0-.1-7.8Z" />
-    </svg>
-</button>
+            class="absolute right-3 top-3 z-10 grid size-9 place-items-center rounded-xl border border-white/15 bg-[#171616]/72 text-pink-500 dark:text-white opacity-0 backdrop-blur transition-all duration-200 hover:scale-110 hover:border-[#f09279] hover:text-[#f09279] group-hover:opacity-100 focus:opacity-100"
+            :aria-label="favoriteStore.isFavorite(movie.id) ? 'Usuń z mojej listy' : 'Dodaj do mojej listy'"
+            :aria-pressed="favoriteStore.isFavorite(movie.id)" @click.stop="favoriteStore.toggleFavorite(movie)">
+            <svg width="17" height="17" viewBox="0 0 24 24"
+                :fill="favoriteStore.isFavorite(movie.id) ? 'currentColor' : 'none'" stroke="currentColor"
+                stroke-width="2">
+                <path
+                    d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.9-8.6a5.5 5.5 0 0 0-.1-7.8Z" />
+            </svg>
+        </button>
     </article>
 </template>

@@ -86,13 +86,8 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <div
-    ref="containerRef"
-    @mousemove="handleMove"
-    @touchmove="handleMove"
-    class="top-0 left-0 relative w-full h-full"
-    :style="{ zIndex: props.zIndex }"
-  >
+  <div ref="containerRef" @mousemove="handleMove" @touchmove="handleMove" class="top-0 left-0 relative w-full h-full"
+    :style="{ zIndex: props.zIndex }">
     <svg v-if="props.useFilter" class="absolute w-0 h-0">
       <filter :id="props.filterId">
         <feGaussianBlur in="SourceGraphic" result="blur" :stdDeviation="props.filterStdDeviation" />
@@ -100,41 +95,28 @@ onUnmounted(() => {
       </filter>
     </svg>
 
-    <div
-      class="absolute inset-0 overflow-hidden cursor-default pointer-events-none select-none"
-      :style="{
-        filter: props.useFilter ? `url(#${props.filterId})` : undefined
-      }"
-    >
-      <div
-        v-for="(_, i) in props.trailCount"
-        :key="i"
-        :ref="
-          el => {
-            blobsRef[i] = el as HTMLElement | null;
-          }
-        "
-        class="absolute -translate-x-1/2 -translate-y-1/2 will-change-transform transform"
-        :style="{
+    <div class="absolute inset-0 overflow-hidden cursor-default pointer-events-none select-none" :style="{
+      filter: props.useFilter ? `url(#${props.filterId})` : undefined
+    }">
+      <div v-for="(_, i) in props.trailCount" :key="i" :ref="el => {
+        blobsRef[i] = el as HTMLElement | null;
+      }
+        " class="absolute -translate-x-1/2 -translate-y-1/2 will-change-transform transform" :style="{
           width: `${props.sizes[i]}px`,
           height: `${props.sizes[i]}px`,
           borderRadius: props.blobType === 'circle' ? '50%' : '0',
           backgroundColor: props.fillColor,
           opacity: props.opacities[i],
           boxShadow: `${props.shadowOffsetX}px ${props.shadowOffsetY}px ${props.shadowBlur}px 0 ${props.shadowColor}`
-        }"
-      >
-        <div
-          class="absolute"
-          :style="{
-            width: `${props.innerSizes[i]}px`,
-            height: `${props.innerSizes[i]}px`,
-            top: `${(props.sizes[i] - props.innerSizes[i]) / 2}px`,
-            left: `${(props.sizes[i] - props.innerSizes[i]) / 2}px`,
-            backgroundColor: props.innerColor,
-            borderRadius: props.blobType === 'circle' ? '50%' : '0'
-          }"
-        />
+        }">
+        <div class="absolute" :style="{
+          width: `${props.innerSizes[i]}px`,
+          height: `${props.innerSizes[i]}px`,
+          top: `${(props.sizes[i] - props.innerSizes[i]) / 2}px`,
+          left: `${(props.sizes[i] - props.innerSizes[i]) / 2}px`,
+          backgroundColor: props.innerColor,
+          borderRadius: props.blobType === 'circle' ? '50%' : '0'
+        }" />
       </div>
     </div>
   </div>
