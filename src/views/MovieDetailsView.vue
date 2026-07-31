@@ -37,14 +37,19 @@ watch(
 <template>
     <LoadingSpinner v-if="movieStore.loading" />
     <div v-else-if="movieStore.error" class="surface rounded-[18px] p-6 text-[#e7a18f]">{{ movieStore.error }}</div>
-    <article v-else-if="movie" class="relative">
+    <article v-else-if="!movie.id">
+        <!-- Loading state when movie ID is known but data not loaded -->
+        <LoadingSpinner />
+    </article>
+    <article v-else class="relative">
         <div class="absolute inset-x-0 top-0 -z-10 h-[520px] overflow-hidden rounded-[24px] opacity-35"><img
                 v-if="movie.backdrop_path" :src="getImageUrl(movie.backdrop_path, 'w1280')"
                 class="size-full object-cover" />
             <div class="absolute inset-0 bg-gradient-to-b from-transparent via-[#101011]/60 to-[#101011]" />
         </div>
         <RouterLink to="/"
-            class="inline-flex items-center gap-2 pt-5 text-sm font-bold text-[#b0ada9] transition hover:text-[#f09279]">
+            class="inline-flex items-center gap-2 pt-5 text-sm font-bold text-[#b0ada9] transition hover:text-[#f09279]"
+            @click="movieStore.selectedMovie = null">
             ← Wróć do odkrywania</RouterLink>
         <div class="grid gap-8 pt-14 md:grid-cols-[245px_1fr] md:gap-12 lg:grid-cols-[290px_1fr]">
             <div class="mx-auto w-full max-w-[290px] md:mx-0"><img v-if="movie.poster_path"
@@ -59,10 +64,9 @@ watch(
                             movie.vote_average?.toFixed(1) ?? '—' }}</span><span
                         class="rounded-xl border border-white/12 bg-black/20 px-3 py-2 font-mono text-xs text-[#d1cfca]">{{
                             movie.runtime ? `${movie.runtime} min` : 'Brak czasu trwania' }}</span></div>
-                <p class="mt-8 text-[15px] leading-8 text-[#c0bdb9] sm:text-base">{{ movie.overview || 'Film nie ma
-                    opisu.' }}</p>
+                <p class="mt-8 text-[15px] leading-8 text-[#c0bdb9] sm:text-base">{{ movie.overview || 'Film nie ma opisu.' }}</p>
 
-                <button class="primary-button mt-8" type="button" @click="favoriteStore.toggleFavorite(movie)"><svg
+                <button class="primary-button mt-8" type="button" @click="favoriteStore.toggleFavorite(movie.id)"><svg
                         width="18" height="18" viewBox="0 0 24 24"
                         :fill="favoriteStore.isFavorite(movie.id) ? 'currentColor' : 'none'" stroke="currentColor"
                         stroke-width="2">
